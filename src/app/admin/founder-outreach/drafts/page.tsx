@@ -35,8 +35,8 @@ export default async function FounderDraftsPage({ searchParams }: PageProps) {
             Draft Listings
           </h1>
           <p className="mt-1 text-muted-foreground">
-            Private founder drafts. Nothing is public until the founder
-            submits and you approve.
+            Private founder drafts. Nothing is public until the founder submits
+            and you approve.
           </p>
         </div>
         <Button asChild>
@@ -53,8 +53,7 @@ export default async function FounderDraftsPage({ searchParams }: PageProps) {
       <FounderDraftsTable drafts={result.drafts} />
 
       <p className="text-sm text-muted-foreground">
-        Showing page {result.page} of {result.totalPages} ({result.total}{" "}
-        total)
+        Showing page {result.page} of {result.totalPages} ({result.total} total)
       </p>
     </div>
   );

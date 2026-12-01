@@ -5,10 +5,7 @@ import { DraftStatusBadge } from "@/components/admin/founder-outreach/draft-stat
 import { Button } from "@/components/ui/button";
 import { parseDraftData } from "@/lib/founder-claim/draft-data";
 import { createMetadata } from "@/lib/metadata";
-import {
-  buildClaimUrl,
-  getFounderDraftById,
-} from "@/services/founder-draft";
+import { buildClaimUrl, getFounderDraftById } from "@/services/founder-draft";
 
 type PageProps = {
   params: Promise<{ id: string }>;

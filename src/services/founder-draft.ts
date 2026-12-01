@@ -1,7 +1,4 @@
-import {
-  FounderDraftStatus,
-  type Prisma,
-} from "@/generated/prisma/client";
+import { FounderDraftStatus, type Prisma } from "@/generated/prisma/client";
 import {
   emptyDraftData,
   parseDraftData,

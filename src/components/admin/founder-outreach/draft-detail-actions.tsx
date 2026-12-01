@@ -54,7 +54,9 @@ export function DraftDetailActions({
                   await navigator.clipboard.writeText(claimUrl);
                   toast.success("Claim link copied");
                 } catch {
-                  toast.error("Could not copy. Select and copy the link manually.");
+                  toast.error(
+                    "Could not copy. Select and copy the link manually.",
+                  );
                 }
               }}
             >
@@ -91,7 +93,9 @@ export function DraftDetailActions({
                     );
                   } catch {
                     toast.success(
-                      claimUrl ? "Claim link regenerated" : "Claim link generated",
+                      claimUrl
+                        ? "Claim link regenerated"
+                        : "Claim link generated",
                     );
                   }
                 })

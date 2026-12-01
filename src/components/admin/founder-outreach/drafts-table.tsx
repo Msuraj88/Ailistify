@@ -67,7 +67,9 @@ export function FounderDraftsTable({ drafts }: { drafts: DraftRow[] }) {
                 </td>
                 <td className="px-4 py-3 text-xs text-muted-foreground">
                   {draft.createdAt.toLocaleDateString()}
-                  <p>{draft.createdByAdmin.name || draft.createdByAdmin.email}</p>
+                  <p>
+                    {draft.createdByAdmin.name || draft.createdByAdmin.email}
+                  </p>
                 </td>
               </tr>
             ))}

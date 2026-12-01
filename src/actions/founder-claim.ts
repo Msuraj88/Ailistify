@@ -12,10 +12,7 @@ import { auth } from "@/lib/auth";
 import { sendSubmissionReceivedEmail } from "@/lib/email/tool-submission";
 import { isImageKitConfigured } from "@/lib/imagekit/config";
 import { validateSubmitMedia } from "@/lib/imagekit/validate-media";
-import {
-  emptyDraftData,
-  parseDraftData,
-} from "@/lib/founder-claim/draft-data";
+import { emptyDraftData, parseDraftData } from "@/lib/founder-claim/draft-data";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { prisma } from "@/lib/prisma";
 import { generateSubmissionId } from "@/lib/submission/id";
@@ -66,7 +63,10 @@ export async function trackClaimLinkAccess(
   token: string,
 ): Promise<ActionResult<{ ok: true }>> {
   if (!checkRateLimit(`claim:access:${token.slice(0, 16)}`, 30, 60_000)) {
-    return { success: false, error: "Too many requests. Please try again later." };
+    return {
+      success: false,
+      error: "Too many requests. Please try again later.",
+    };
   }
 
   const draft = await findDraftByClaimToken(token);
@@ -96,11 +96,17 @@ export async function claimFounderDraft(
 ): Promise<ActionResult<{ draftId: string; editPath: string }>> {
   const session = await auth();
   if (!session?.user?.id || !session.user.email) {
-    return { success: false, error: "You must be signed in to claim this listing." };
+    return {
+      success: false,
+      error: "You must be signed in to claim this listing.",
+    };
   }
 
   if (!checkRateLimit(`claim:claim:${session.user.id}`, 10, 60_000)) {
-    return { success: false, error: "Too many attempts. Please try again later." };
+    return {
+      success: false,
+      error: "Too many attempts. Please try again later.",
+    };
   }
 
   const parsed = claimFounderDraftSchema.safeParse(input);
@@ -117,7 +123,10 @@ export async function claimFounderDraft(
     draft.status === FounderDraftStatus.SUBMITTED ||
     draft.status === FounderDraftStatus.PUBLISHED
   ) {
-    return { success: false, error: "This listing has already been submitted." };
+    return {
+      success: false,
+      error: "This listing has already been submitted.",
+    };
   }
 
   const sessionEmail = session.user.email.trim().toLowerCase();
@@ -240,9 +249,7 @@ export async function saveClaimedFounderDraft(
   return { success: true, data: { savedAt: new Date().toISOString() } };
 }
 
-export async function submitClaimedFounderListing(
-  input: unknown,
-): Promise<
+export async function submitClaimedFounderListing(input: unknown): Promise<
   ActionResult<{
     toolId: string;
     submissionId: string;
@@ -318,7 +325,10 @@ export async function submitClaimedFounderListing(
       return { success: false, error: "Selected category does not exist." };
     }
     if (!tagsValid) {
-      return { success: false, error: "One or more selected tags are invalid." };
+      return {
+        success: false,
+        error: "One or more selected tags are invalid.",
+      };
     }
 
     const listingPlan = data.listingPlan as ListingPlan;

@@ -29,7 +29,9 @@ export default async function ClaimEditPage({ params }: PageProps) {
   const session = await auth();
 
   if (!session?.user?.id) {
-    redirect(`/login?callbackUrl=${encodeURIComponent(`/claim/${token}/edit`)}`);
+    redirect(
+      `/login?callbackUrl=${encodeURIComponent(`/claim/${token}/edit`)}`,
+    );
   }
 
   const draft = await findDraftByClaimToken(token);

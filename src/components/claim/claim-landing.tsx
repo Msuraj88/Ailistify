@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { useEffect, useTransition } from "react";
 import { toast } from "sonner";
-import { claimFounderDraft, trackClaimLinkAccess } from "@/actions/founder-claim";
+import {
+  claimFounderDraft,
+  trackClaimLinkAccess,
+} from "@/actions/founder-claim";
 import { Logo } from "@/components/shared/logo";
 import { Button } from "@/components/ui/button";
 
@@ -79,7 +82,9 @@ export function ClaimLanding({
                 </div>
               )}
               <div className="min-w-0">
-                <h1 className="text-3xl font-bold tracking-tight">{toolName}</h1>
+                <h1 className="text-3xl font-bold tracking-tight">
+                  {toolName}
+                </h1>
                 <a
                   href={websiteUrl}
                   target="_blank"
@@ -110,7 +115,10 @@ export function ClaimLanding({
                 </Button>
               ) : !isAuthenticated ? (
                 <>
-                  <Button asChild className="h-12 w-full rounded-full text-base">
+                  <Button
+                    asChild
+                    className="h-12 w-full rounded-full text-base"
+                  >
                     <Link
                       href={`/login?callbackUrl=${encodeURIComponent(callbackUrl)}`}
                     >

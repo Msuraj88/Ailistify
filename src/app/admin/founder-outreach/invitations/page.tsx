@@ -40,8 +40,8 @@ export default async function InvitationsPage({ searchParams }: PageProps) {
           Invitations
         </h1>
         <p className="mt-1 text-muted-foreground">
-          Drafts marked as invitation sent. Update status manually after
-          sending from your email platform.
+          Drafts marked as invitation sent. Update status manually after sending
+          from your email platform.
         </p>
       </div>
       <Suspense fallback={null}>

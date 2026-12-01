@@ -45,7 +45,9 @@ export function ClaimEditForm({
   const router = useRouter();
   const [step, setStep] = useState(0);
   const [pending, startTransition] = useTransition();
-  const [saveState, setSaveState] = useState<"idle" | "saving" | "saved">("idle");
+  const [saveState, setSaveState] = useState<"idle" | "saving" | "saved">(
+    "idle",
+  );
 
   const [toolName, setToolName] = useState(initialName);
   const [websiteUrl, setWebsiteUrl] = useState(initialUrl);
@@ -59,16 +61,16 @@ export function ClaimEditForm({
   const [logo, setLogo] = useState(draftData.logo || "");
   const [categoryId, setCategoryId] = useState(draftData.categoryId || "");
   const [tagIds, setTagIds] = useState<string[]>(draftData.tagIds || []);
-  const [pricingModel, setPricingModel] = useState<"FREE" | "FREEMIUM" | "PAID">(
-    (draftData.pricingModel as "FREE" | "FREEMIUM" | "PAID") || "FREEMIUM",
-  );
+  const [pricingModel, setPricingModel] = useState<
+    "FREE" | "FREEMIUM" | "PAID"
+  >((draftData.pricingModel as "FREE" | "FREEMIUM" | "PAID") || "FREEMIUM");
   const [twitterUrl, setTwitterUrl] = useState(draftData.twitterUrl || "");
   const [linkedinUrl, setLinkedinUrl] = useState(draftData.linkedinUrl || "");
   const [youtubeUrl, setYoutubeUrl] = useState(draftData.youtubeUrl || "");
   const [pricingUrl, setPricingUrl] = useState(draftData.pricingUrl || "");
-  const [listingPlan, setListingPlan] = useState<"FREE" | "PRIORITY" | "FEATURED">(
-    "FREE",
-  );
+  const [listingPlan, setListingPlan] = useState<
+    "FREE" | "PRIORITY" | "FEATURED"
+  >("FREE");
 
   const payload = useMemo(
     () => ({
@@ -221,11 +223,17 @@ export function ClaimEditForm({
             <div className="space-y-4 rounded-2xl border bg-background p-5">
               <div className="space-y-2">
                 <Label>Tool name *</Label>
-                <Input value={toolName} onChange={(e) => setToolName(e.target.value)} />
+                <Input
+                  value={toolName}
+                  onChange={(e) => setToolName(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label>Website URL *</Label>
-                <Input value={websiteUrl} onChange={(e) => setWebsiteUrl(e.target.value)} />
+                <Input
+                  value={websiteUrl}
+                  onChange={(e) => setWebsiteUrl(e.target.value)}
+                />
               </div>
               <div className="space-y-2">
                 <Label>Logo URL</Label>
@@ -253,7 +261,9 @@ export function ClaimEditForm({
                   className="flex h-10 w-full rounded-md border border-input bg-background px-3 text-sm"
                   value={pricingModel}
                   onChange={(e) =>
-                    setPricingModel(e.target.value as "FREE" | "FREEMIUM" | "PAID")
+                    setPricingModel(
+                      e.target.value as "FREE" | "FREEMIUM" | "PAID",
+                    )
                   }
                 >
                   <option value="FREE">Free</option>
@@ -317,19 +327,31 @@ export function ClaimEditForm({
                 </div>
                 <div className="space-y-2">
                   <Label>Twitter / X</Label>
-                  <Input value={twitterUrl} onChange={(e) => setTwitterUrl(e.target.value)} />
+                  <Input
+                    value={twitterUrl}
+                    onChange={(e) => setTwitterUrl(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label>LinkedIn</Label>
-                  <Input value={linkedinUrl} onChange={(e) => setLinkedinUrl(e.target.value)} />
+                  <Input
+                    value={linkedinUrl}
+                    onChange={(e) => setLinkedinUrl(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label>YouTube</Label>
-                  <Input value={youtubeUrl} onChange={(e) => setYoutubeUrl(e.target.value)} />
+                  <Input
+                    value={youtubeUrl}
+                    onChange={(e) => setYoutubeUrl(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-2">
                   <Label>Pricing page</Label>
-                  <Input value={pricingUrl} onChange={(e) => setPricingUrl(e.target.value)} />
+                  <Input
+                    value={pricingUrl}
+                    onChange={(e) => setPricingUrl(e.target.value)}
+                  />
                 </div>
               </div>
             </div>
@@ -349,13 +371,15 @@ export function ClaimEditForm({
                     id: "PRIORITY" as const,
                     title: "Priority Listing",
                     price: `$${SUBMIT_PLAN_PRICES.PRIORITY}`,
-                    description: "Faster review placement in the priority queue.",
+                    description:
+                      "Faster review placement in the priority queue.",
                   },
                   {
                     id: "FEATURED" as const,
                     title: "Listing + Featured",
                     price: `$${SUBMIT_PLAN_PRICES.FEATURED}`,
-                    description: "Priority review plus featured placement after approval.",
+                    description:
+                      "Priority review plus featured placement after approval.",
                   },
                 ] as const
               ).map((plan) => (
@@ -389,7 +413,11 @@ export function ClaimEditForm({
 
           <div className="flex flex-wrap gap-3">
             {step > 0 ? (
-              <Button type="button" variant="outline" onClick={() => setStep((s) => s - 1)}>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setStep((s) => s - 1)}
+              >
                 Back
               </Button>
             ) : null}
@@ -416,7 +444,11 @@ export function ClaimEditForm({
           <div className="mt-4 flex items-center gap-3">
             {logo ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={logo} alt="" className="h-12 w-12 rounded-xl border object-cover" />
+              <img
+                src={logo}
+                alt=""
+                className="h-12 w-12 rounded-xl border object-cover"
+              />
             ) : (
               <div className="flex h-12 w-12 items-center justify-center rounded-xl border bg-muted font-semibold">
                 {toolName.slice(0, 1).toUpperCase()}
@@ -424,7 +456,9 @@ export function ClaimEditForm({
             )}
             <div>
               <p className="font-semibold">{toolName || "Tool name"}</p>
-              <p className="truncate text-xs text-muted-foreground">{websiteUrl}</p>
+              <p className="truncate text-xs text-muted-foreground">
+                {websiteUrl}
+              </p>
             </div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">

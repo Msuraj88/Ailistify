@@ -100,7 +100,10 @@ export function CreateFounderDraftForm({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6 rounded-xl border bg-background p-6">
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-6 rounded-xl border bg-background p-6"
+    >
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2 sm:col-span-2">
           <Label htmlFor="websiteUrl">Website URL *</Label>

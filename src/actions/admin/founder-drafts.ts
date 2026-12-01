@@ -3,10 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { FounderDraftStatus, Prisma } from "@/generated/prisma/client";
 import { requireAdminAction } from "@/lib/auth/require-admin-action";
-import {
-  emptyDraftData,
-  parseDraftData,
-} from "@/lib/founder-claim/draft-data";
+import { emptyDraftData, parseDraftData } from "@/lib/founder-claim/draft-data";
 import { prisma } from "@/lib/prisma";
 import {
   createFounderDraft,
@@ -34,10 +31,12 @@ function revalidateFounderPaths(id?: string) {
   }
 }
 
-export async function adminCreateFounderDraft(
-  input: unknown,
-): Promise<
-  ActionResult<{ id: string; claimUrl: string | null; claimToken: string | null }>
+export async function adminCreateFounderDraft(input: unknown): Promise<
+  ActionResult<{
+    id: string;
+    claimUrl: string | null;
+    claimToken: string | null;
+  }>
 > {
   const admin = await requireAdminAction();
   if (!admin.success) {
@@ -102,13 +101,17 @@ export async function adminUpdateFounderDraft(
   ) {
     return {
       success: false,
-      error: "Submitted drafts cannot be edited here. Use the tools moderation flow.",
+      error:
+        "Submitted drafts cannot be edited here. Use the tools moderation flow.",
     };
   }
 
   const currentData = parseDraftData(existing.draftData);
   const nextData = parsed.data.draftData
-    ? { ...currentData, ...parseDraftData({ ...emptyDraftData(), ...parsed.data.draftData }) }
+    ? {
+        ...currentData,
+        ...parseDraftData({ ...emptyDraftData(), ...parsed.data.draftData }),
+      }
     : currentData;
 
   await prisma.founderDraft.update({
@@ -165,7 +168,8 @@ export async function adminMarkInvitationStatus(
   ) {
     return {
       success: false,
-      error: "Invitation status can only be changed before the draft is claimed.",
+      error:
+        "Invitation status can only be changed before the draft is claimed.",
     };
   }
 
