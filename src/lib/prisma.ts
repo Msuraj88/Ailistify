@@ -5,10 +5,12 @@ import { getPgPoolOptions } from "@/lib/db/connection";
 import { getDatabaseUrl } from "@/lib/env";
 
 /**
- * Bump this when adding Prisma models so Next.js does not reuse a stale
+ * Bump this when adding Prisma models/fields so Next.js does not reuse a stale
  * global PrismaClient from before `prisma generate`.
  */
-const PRISMA_GLOBAL_KEY = "__ailistify_prisma_v5_dodo__" as const;
+const PRISMA_SCHEMA_VERSION = 9;
+const PRISMA_GLOBAL_KEY =
+  `__ailistify_prisma_v${PRISMA_SCHEMA_VERSION}__` as const;
 
 type PrismaGlobalStore = {
   client?: PrismaClient;
@@ -54,15 +56,25 @@ function createPrismaClient() {
 }
 
 /**
- * Detect stale HMR clients from before Payment/Promotion were generated.
+ * Detect stale HMR clients from before newer models were generated.
  * Prisma 7 exposes models as getters — only check for delegate presence.
+ * Also bump PRISMA_SCHEMA_VERSION above when adding fields to existing models.
  */
 function hasCurrentModels(client: PrismaClient): boolean {
   const delegates = client as unknown as {
     payment?: unknown;
     promotion?: unknown;
+    founderDraft?: unknown;
+    founderDraftEvent?: unknown;
+    outreachSuppression?: unknown;
   };
-  return delegates.payment != null && delegates.promotion != null;
+  return (
+    delegates.payment != null &&
+    delegates.promotion != null &&
+    delegates.founderDraft != null &&
+    delegates.founderDraftEvent != null &&
+    delegates.outreachSuppression != null
+  );
 }
 
 export async function resetPrismaClient() {

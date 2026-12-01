@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { ToolStatus } from "@/generated/prisma/client";
+import { FounderDraftStatus, ToolStatus } from "@/generated/prisma/client";
 import { requireAdminAction } from "@/lib/auth/require-admin-action";
 import {
   sendSubmissionApprovedEmail,
@@ -71,6 +71,11 @@ export async function approveToolSubmission(
       select: { id: true, status: true, name: true, slug: true },
     });
 
+    await prisma.founderDraft.updateMany({
+      where: { toolId },
+      data: { status: FounderDraftStatus.PUBLISHED },
+    });
+
     const submitterEmail = resolveSubmitterEmail(tool);
     if (submitterEmail) {
       await sendSubmissionApprovedEmail({
@@ -83,6 +88,7 @@ export async function approveToolSubmission(
     revalidateModerationPaths();
     revalidatePath(`/admin/tools/${toolId}/edit`);
     revalidatePath(`/tools/${updated.slug}`);
+    revalidatePath("/admin/founder-outreach");
 
     return { success: true, data: { id: updated.id, status: updated.status } };
   } catch {
@@ -141,6 +147,11 @@ export async function publishTool(
       select: { id: true, status: true, name: true, slug: true },
     });
 
+    await prisma.founderDraft.updateMany({
+      where: { toolId },
+      data: { status: FounderDraftStatus.PUBLISHED },
+    });
+
     if (wasPending) {
       const submitterEmail = resolveSubmitterEmail(tool);
       if (submitterEmail) {
@@ -155,6 +166,7 @@ export async function publishTool(
     revalidateModerationPaths();
     revalidatePath(`/admin/tools/${toolId}/edit`);
     revalidatePath(`/tools/${updated.slug}`);
+    revalidatePath("/admin/founder-outreach");
 
     return { success: true, data: { id: updated.id, status: updated.status } };
   } catch {

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTransition, type ReactNode } from "react";
 import { Sparkles } from "lucide-react";
 import { incrementToolClicks } from "@/actions/directory";
+import { trackToolClick } from "@/lib/analytics/gtag";
 import { buildImageKitUrl } from "@/lib/imagekit/client";
 import { cn } from "@/lib/utils";
 import type { HeroSponsoredTool } from "@/types/directory";
@@ -95,6 +96,7 @@ export function HeroSponsorChip({ tool, className }: HeroSponsorChipProps) {
   const [isPending, startTransition] = useTransition();
 
   function handleClick() {
+    trackToolClick(tool.slug, tool.name, tool.websiteUrl);
     startTransition(async () => {
       await incrementToolClicks(tool.slug);
       window.open(tool.websiteUrl, "_blank", "noopener,noreferrer");

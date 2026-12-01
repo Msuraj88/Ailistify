@@ -91,6 +91,18 @@ enum BlogRobots {
   NOINDEX_NOFOLLOW
 }
 
+enum FounderDraftStatus {
+  DRAFT
+  INVITED
+  CLAIMED
+  EDITING
+  SUBMITTED
+  PUBLISHED
+  EXPIRED
+  REVOKED
+  ARCHIVED
+}
+
 // ─── Auth.js models ──────────────────────────────────────────────────────────
 
 model User {
@@ -104,12 +116,14 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
-  accounts       Account[]
-  sessions       Session[]
-  reviews        Review[]
-  bookmarks      Bookmark[]
-  submittedTools Tool[]     @relation("SubmittedTools")
-  blogPosts      BlogPost[] @relation("BlogAuthor")
+  accounts            Account[]
+  sessions            Session[]
+  reviews             Review[]
+  bookmarks           Bookmark[]
+  submittedTools      Tool[]              @relation("SubmittedTools")
+  blogPosts           BlogPost[]          @relation("BlogAuthor")
+  claimedFounderDrafts FounderDraft[]     @relation("ClaimedFounderDrafts")
+  createdFounderDrafts FounderDraft[]     @relation("CreatedFounderDrafts")
 
   @@index([role])
   @@index([createdAt(sort: Desc)])
@@ -216,6 +230,8 @@ model Tool {
   rejectionReason  String?      @db.Text
   createdAt        DateTime     @default(now())
   updatedAt        DateTime     @updatedAt
+
+  founderDraft FounderDraft?
 
   category    Category    @relation(fields: [categoryId], references: [id], onDelete: Restrict)
   submittedBy User?       @relation("SubmittedTools", fields: [submittedById], references: [id], onDelete: SetNull)
@@ -453,5 +469,70 @@ model BlogPost {
   @@index([publishedAt(sort: Desc)])
   @@index([scheduledAt])
   @@index([status, publishedAt(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+}
+
+// ─── Founder Claim & Launch ──────────────────────────────────────────────────
+
+model FounderDraft {
+  id                   String              @id @default(cuid())
+  toolName             String              @db.VarChar(100)
+  websiteUrl           String              @db.VarChar(500)
+  founderEmail         String              @db.VarChar(255)
+  founderName          String?             @db.VarChar(120)
+  draftData            Json?
+  status               FounderDraftStatus  @default(DRAFT)
+  claimToken           String?             @unique
+  claimTokenHash       String?             @unique
+  invitationExpiresAt  DateTime?
+  invitationSentAt     DateTime?
+  claimedAt            DateTime?
+  submittedAt          DateTime?
+  claimLinkAccessedAt  DateTime?
+  claimAccessCount     Int                 @default(0)
+  listingPlan          ListingPlan?
+  toolId               String?             @unique
+  claimedByUserId      String?
+  createdByAdminId     String
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+
+  tool           Tool?               @relation(fields: [toolId], references: [id], onDelete: SetNull)
+  claimedByUser  User?               @relation("ClaimedFounderDrafts", fields: [claimedByUserId], references: [id], onDelete: SetNull)
+  createdByAdmin User                @relation("CreatedFounderDrafts", fields: [createdByAdminId], references: [id], onDelete: Restrict)
+  events         FounderDraftEvent[]
+
+  @@index([status])
+  @@index([founderEmail])
+  @@index([websiteUrl])
+  @@index([toolName])
+  @@index([claimedByUserId])
+  @@index([createdByAdminId])
+  @@index([invitationExpiresAt])
+  @@index([createdAt(sort: Desc)])
+  @@index([status, createdAt(sort: Desc)])
+}
+
+model FounderDraftEvent {
+  id        String   @id @default(cuid())
+  draftId   String
+  type      String   @db.VarChar(64)
+  message   String?  @db.Text
+  metadata  Json?
+  actorId   String?
+  createdAt DateTime @default(now())
+
+  draft FounderDraft @relation(fields: [draftId], references: [id], onDelete: Cascade)
+
+  @@index([draftId, createdAt(sort: Desc)])
+  @@index([type])
+}
+
+model OutreachSuppression {
+  id        String   @id @default(cuid())
+  email     String   @unique @db.VarChar(255)
+  reason    String?  @db.VarChar(255)
+  createdAt DateTime @default(now())
+
   @@index([createdAt(sort: Desc)])
 }

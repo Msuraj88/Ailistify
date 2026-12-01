@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Suspense } from "react";
 import { Inter } from "next/font/google";
+import { GoogleAnalytics } from "@/components/analytics/google-analytics";
 import { AppToaster } from "@/components/shared/app-toaster";
 import { AuthSessionProvider } from "@/components/shared/session-provider";
 import { ThemeProvider } from "@/components/shared/theme-provider";
@@ -41,6 +43,9 @@ export default async function RootLayout({
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: extensionHydrationFixScript }}
         />
+        <Suspense fallback={null}>
+          <GoogleAnalytics />
+        </Suspense>
         <AuthSessionProvider session={session}>
           <ThemeProvider
             attribute="class"
