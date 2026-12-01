@@ -44,7 +44,7 @@ export function ToolDetailContent({
 }: ToolDetailContentProps) {
   return (
     <>
-      <ToolViewTracker slug={tool.slug} />
+      <ToolViewTracker slug={tool.slug} toolName={tool.name} />
 
       <article className="space-y-10">
         <div className="space-y-10 rounded-2xl bg-white p-6 sm:p-8">
@@ -85,12 +85,14 @@ export function ToolDetailContent({
                   slug={tool.slug}
                   href={tool.websiteUrl}
                   label="Visit Website"
+                  toolName={tool.name}
                 />
                 {tool.pricingUrl && (
                   <ToolOutboundButton
                     slug={tool.slug}
                     href={tool.pricingUrl}
                     label="View Pricing"
+                    toolName={tool.name}
                     variant="outline"
                   />
                 )}
