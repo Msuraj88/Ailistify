@@ -3,6 +3,7 @@ import {
   CreditCard,
   FolderTree,
   LayoutDashboard,
+  Library,
   MessageSquare,
   Newspaper,
   Rocket,
@@ -37,6 +38,11 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
       { title: "Blog Categories", href: "/admin/content/blog-categories" },
     ],
   },
+  {
+    title: "Resources",
+    icon: Library,
+    children: [{ title: "Prompts", href: "/admin/resources/prompts" }],
+  },
   { title: "Users", href: "/admin/users", icon: Users },
   {
     title: "Founder Outreach",
@@ -61,6 +67,8 @@ export const ADMIN_BREADCRUMB_LABELS: Record<string, string> = {
   content: "Content",
   blogs: "Blogs",
   "blog-categories": "Blog Categories",
+  resources: "Resources",
+  prompts: "Prompts",
   users: "Users",
   "founder-outreach": "Founder Outreach",
   drafts: "Draft Listings",
