@@ -8,7 +8,7 @@ import { getDatabaseUrl } from "@/lib/env";
  * Bump this when adding Prisma models/fields so Next.js does not reuse a stale
  * global PrismaClient from before `prisma generate`.
  */
-const PRISMA_SCHEMA_VERSION = 9;
+const PRISMA_SCHEMA_VERSION = 10;
 const PRISMA_GLOBAL_KEY =
   `__ailistify_prisma_v${PRISMA_SCHEMA_VERSION}__` as const;
 
@@ -67,13 +67,15 @@ function hasCurrentModels(client: PrismaClient): boolean {
     founderDraft?: unknown;
     founderDraftEvent?: unknown;
     outreachSuppression?: unknown;
+    prompt?: unknown;
   };
   return (
     delegates.payment != null &&
     delegates.promotion != null &&
     delegates.founderDraft != null &&
     delegates.founderDraftEvent != null &&
-    delegates.outreachSuppression != null
+    delegates.outreachSuppression != null &&
+    delegates.prompt != null
   );
 }
 

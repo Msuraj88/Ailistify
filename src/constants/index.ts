@@ -1,12 +1,14 @@
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
   { href: "/tools", label: "AI Tools" },
+  { href: "/prompts", label: "Prompts" },
   { href: "/promote", label: "Promote" },
   { href: "/bookmarks", label: "Saved" },
 ] as const;
 
 export const FOOTER_LINKS = [
   { href: "/tools", label: "All Tools" },
+  { href: "/prompts", label: "Prompts" },
   { href: "/categories", label: "Categories" },
   { href: "/blog", label: "Blog" },
   {
